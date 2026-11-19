@@ -1,94 +1,102 @@
-## Widgets
+# Widgets
 
-***
+<!-- cspell:ignore Blogroll UAMS -->
 
-### UAMS Blogroll
+Written against v1.3.0.8.
 
-> Display the most recent posts on your blog.
+The theme registers the widgets below. Add them under *Appearance*, *Widgets*. The theme has one widget area, **Sidebar** ("Right column widgets"). Each widget also has a **Visibility** button that limits where it shows; see [Widget visibility](https://github.com/UAMS-Web/uams-2016/wiki/Features#widget-visibility).
 
-> Options:
+The names are the ones the widget list shows. Defaults are what a newly added widget starts with.
 
-> *   **Title** : The title of the widget (*Default: Blogroll*)
-> *   **Number of posts to display** : The number of post titles to show in the blogroll (*Default: 2*)
-> *   **Style** : Choose one of three styles (*Default: default*)
+## UAMS Blogroll
 
-### UAMS Recent Posts
+Lists the most recent posts. The widget renders the [`[blogroll]` shortcode](https://github.com/UAMS-Web/uams-2016/wiki/Shortcodes#blogroll) with the number and style chosen here.
 
-> Similar to the default WordPress widget Recent Posts but with different options and layout.
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title | `UAMS Blogroll` | Heading above the list. |
+| Number of posts to show | `2` | How many posts to list. |
+| Style | Default style | Default style, Card style or Mini style. |
 
-> Options:
+## UAMS Campus Map
 
-> *   **Title** : The title of the widget (*Default: None*)
-> *   **Number of posts to display** : The number of posts to show (*Default: 1*)
-> *   **Display more link** : Display an anchor tag that links to the blogroll page (*Default: false*)
+Shows an embedded campus map with one building marked, and a "View larger" link.
 
-### UAMS RSS
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title | empty | Heading above the map. |
+| Building Code | none (Select ...) | The building to mark, chosen from a list of building names. |
 
-> Similar to the WordPress RSS widget except with a branded layout that displays RSS images.
+## UAMS Image Cards
 
-> Options:
+A branded card with an image, a short text and a link.
 
-> *   **Title** : The title of the widget (*Default: None*)
-> *   **Blurb** : A small blurb that is shown before the RSS feed (*Default: None*)
-> *   **RSS URL** : The URL of the RSS feed to display (*Default: None*)
-> *   **Number of items to display** : The number of items in the RSS feed to display (*Default: 10*)
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title | `Image Widget` | The card title. |
+| Select an Image | none | An image from the media library. |
+| Featured text | empty | A short text shown with the image. |
+| Link | empty | Where the card links to. |
+| Link text | `Read more` | The text of the link. Saved empty, the card shows `More`. |
+| Card style | Default card | Default card or Styled card. |
 
-### UAMS Single Image
+## Contact list
 
-> Displays a single image with a blurb of text below it.
+A list of contacts for a group or department. Add a row per person with **Add Item**, remove one with **Remove**, and drag rows to reorder them.
 
-> Options:
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title | empty | Heading above the list. Saved empty, the widget shows `List`. |
+| Name | empty | The person's name. |
+| Title (per person) | empty | The person's job title. |
+| Phone | empty | Shown as a link that dials the number. |
+| Email | empty | Shown as a mail link, encoded against address harvesting. |
 
-> *   **Title** : The title of the widget (*Default: Image Widget*)
-> *   **Select an image** : Select an  image from the WordPress  media library (*Default: None*)
-> *   **Featured text** : A small blurb that is shown below the image (*Default: None*)
-> *   **Link** : A URL for the More link text (*Default: None*)
-> *   **More link** : The text to display in the more link (*Default: Read more*)
+## UAMS Intro Text
 
-### UAMS Contact Card
+A block of introduction text, the widget form of the [`[intro]` shortcode](https://github.com/UAMS-Web/uams-2016/wiki/Shortcodes#intro).
 
-> Displays a multiple list of contacts for the group/department.
+| Option | Default | Effect |
+| --- | --- | --- |
+| Intro text | empty | The text. HTML tags are removed when the widget is saved. With no text, the widget shows nothing. |
 
-> Options:
+## UAMS Recent Posts
 
-> *   **Title** : The title of the widget (*Default: Contact us*)
-> *   **Name** : The person's name (*Default: None*)
-> *   **Title** : The person's job title (*Default: None*)
-> *   **Phone number** : The person's phone number (*Default: None*)
-> *   **Email** : The person's email (*Default: None*)
+Like the WordPress Recent Posts widget, with the theme's layout.
 
-### UAMS Image Card
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title | `UAMS Recent Posts` | Heading above the list. |
+| Number of items to display | `5` | 1 to 5. |
+| Display more link | off | Adds a link to the posts page. It shows only when a posts page is set under *Settings*, *Reading*. |
 
-> Displays one of three styles of branded card. Both text and image can be customized.
+## UAMS RSS
 
-> Options:
+Shows items from an RSS feed in the theme's layout, with the feed's images.
 
-> *   **Title** : The title of the widget (*Default: Image Widget*)
-> *   **Select an image** : Select an image from the WordPress  media library (*Default: None*)
-> *   **Featured text** : A small blurb that is shown below or on top of the image (*Default: None*)
-> *   **Link** : A URL for the More link text (*Default: None*)
-> *   **More link** : The text to display in the more link (*Default: Read more*)
-> *   **Card style** : Choose one of three styles (*Default: None*)
+| Option | Default | Effect |
+| --- | --- | --- |
+| Give the feed a title (optional) | empty | Heading above the feed. |
+| Featured blurb | empty | A short text shown before the feed. Users who may post unfiltered HTML can use HTML here; for others it is filtered. |
+| Enter the RSS feed URL here | empty | The feed to show. |
+| Number of items to display | `10` | 1 to 20. |
+| Show the date? | on | Shows each item's date. |
 
-### UAMS Campus Map
+## UAMS Social Icons
 
-> Display a custom map with building selected.
+A row of links to the department's social accounts. Leave a field empty to leave its icon out.
 
-> Options:
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title ("Appears above the icons") | `Connect with us:` | Text above the icons. |
+| Facebook URI, Twitter URI, Instagram URI, YouTube URI, LinkedIn URI, Pinterest URI | empty | The account address for each icon. |
 
-> *   **Title** : The title of the widget (*Default: Blogroll*)
-> *   **Building Code** : Dropdown of the building names (*Default: none*)
+## UAMS Twitter Feed
 
-### UAMS Social Icons
+Shows recent posts from a Twitter account. **This widget, and the `[twitter]` shortcode, exist only on a site whose `wp-config.php` defines `TWITTER_OAUTH_TOKEN`**; without it the widget is not in the widget list. The feed also needs `TWITTER_OAUTH_TOKEN_SECRET`, `TWITTER_CONSUMER_KEY` and `TWITTER_CONSUMER_SECRET`.
 
-> Display a list of social icons.
-
-> Options:
-
-> *   **Title** : The title of the widget (*Default: Connect with us:*)
-> *   **Facebook URI** : URL of Facebook account (*Default: none*)
-> *   **Twitter URI** : URL of Twitter account (*Default: none*)
-> *   **Instagram URI** : URL of Instagram account (*Default: none*)
-> *   **YouTube URI** : URL of YouTube account (*Default: none*)
-> *   **LinkedIn URI** : URL of LinkedIn account (*Default: none*)
-> *   **Pinterest URI** : URL of Pinterest account (*Default: none*)
+| Option | Default | Effect |
+| --- | --- | --- |
+| Title | `UAMS Twitter Feed` | Heading above the feed. |
+| Twitter screen name | `twitter` | The account to show. |
+| Number of tweets to show | `5` | How many posts to show. |

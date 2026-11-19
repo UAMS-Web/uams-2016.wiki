@@ -1,225 +1,268 @@
-## Shortcodes
+# Shortcodes
 
-***
+<!-- cspell:ignore Blogroll custommenu googleapps multisite Hoffmann's tilebox titletag uams -->
 
-### Button
+Written against v1.3.0.8.
 
-> Displays a branded call to action button. [See some examples](http://uamsonlinedev.com/uams-button-examples/).
+The theme registers these shortcodes for post and page content. Attribute values that are not listed as options are free text. Every URL in the examples is a placeholder.
 
-> Attributes:
+The bundled Advanced Custom Fields Pro also registers `[acf]` when no ACF plugin is active; it is described in the ACF documentation, not here.
 
-> *   **color** : The color of the button. Options: **red**, **gray**, **blue**, or **green** (*Default: none*)
-> *   **type**: Adjusts the image of the button. Options: **plus**, **go**, **external**, **play**, **pdf** (*Default: go*)
-> *   **size**: Adjusts the size of the button. Options: **small**, **large** (*Default: None*)
-> *   **url**: The URL where the button links to (*Default: None*)
+## Accordion
 
-> Examples:
+An accessible accordion, based on Nicolas Hoffmann's accessible jQuery accordion. `[accordion]` wraps one `[section]` per panel, and a section can hold `[subsection]` panels.
 
-      [button color=red url="http://uams.edu"]Button Text[/button]
-      
-      [button color="red" type=plus size="small" url="http://uams.edu"]Button Text[/button]
+| Shortcode | Attribute | Default | Effect |
+| --- | --- | --- | --- |
+| `[accordion]` | `name` | empty | Heading shown above the accordion. |
+| `[section]`, `[subsection]` | `title` | empty | The panel's title. |
+| `[section]`, `[subsection]` | `active` | off | Opens the panel when the page loads. **Any value other than an empty one or `0` opens it, `active="false"` included**; leave the attribute out to keep a panel closed. |
 
-### Blogroll
+    [accordion name="Accessible Accordion"]
+      [section title="First"] Section text [/section]
+      [section title="Second" active="true"] Section text [/section]
+    [/accordion]
 
-> This is a shortcode that wraps the WordPress [get\_posts](https://codex.wordpress.org/Template_Tags/get_posts) function and templates out a blogroll. Any parameter you can pass to `get_posts` will be understood along with the following.
+## Blogroll
 
-> Attributes:
+Lists posts, fetched with the WordPress `get_posts()` function. Only the attributes below are used; any other attribute is dropped, and the number of posts is always `number`.
 
-> *   **excerpt** : Choose whether to show the excerpt in the blogroll. Options: **show**, **hide**. (*Default: hide*)
-> *   **trim** : Whether or not to trim the words via WordPress [wp\_trim\_words](https://codex.wordpress.org/Function_Reference/wp_trim_words) function. Options: **true**, **false**. (*Default: false*)
-> *   **image**:  Choose whether to show the featured image thumbnail. Options: **show**, **hide**. (*Default: hide*) *\[Ignored by card style]*
-> *   **author**: Choose whether to show the author. Options: **show**, **hide**. (*Default: show*)
-> *   **date**:  Choose whether to show the publish date. Options: **show**, **hide**. (*Default: show*)
-> *   **titletag**:  The html element for the post titles. (*Default: h2*)
-> *   **post\_type**:  The post type to look for.(*Default: post*)
-> *   **number**:  The maximum number of results to return (*Default: 5*)
-> *   \~~**mini**:  Use the miniture template instead of the default one. (*Default: false*)~~ ***depreciated, use style***
-> *   **style**:  Use the template style. Options: **default**, **card**, **mini** (*Default: default*)
-> *   **category**:  The WordPress category ID to limit the results from. (*Default: None*)
-> *   **category\_name**:  The WordPress category name to limit the results from. (*Default: None*)
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `number` | `5` | The most posts to list. |
+| `style` | `default` | `default`, `card` or `mini`. |
+| `excerpt` | shown | `show` or `true` shows the excerpt; any other value hides it. |
+| `trim` | `false` | `true` trims the excerpt with `wp_trim_words()`. |
+| `image` | `hide` | `show` shows the featured image. The card style always shows it. |
+| `author` | `show` | `hide` leaves the author out. |
+| `date` | `show` | `hide` leaves the date out. |
+| `titletag` | `h2` | The HTML element for each post title. |
+| `post_type` | `post` | The post type to list. |
+| `category` | empty | A category ID to limit the list to. |
+| `category_name` | empty | A category slug to limit the list to. |
+| `mini` | off | Deprecated; use `style="mini"`. Any value other than an empty one or `0` turns it on, `mini="false"` included. |
 
-> Example:
+    [blogroll number="3" trim="true" style="card"]
 
-      [blogroll number=3 trim=true style=card]
+## Box and tile
 
-### iFrame
+Branded tiles that structure content. `[box]` wraps up to 12 `[tile]` shortcodes.
 
-> Embed iframes into your post or page content without adjusting WordPress privileges.\
-> The iframe url is tested against a list of allowed domains. If the domain is not in the list the iframe will not render.
+| Shortcode | Attribute | Default | Effect |
+| --- | --- | --- | --- |
+| `[box]` | `alignment` | `none` | `centered` centers the text in each tile. |
+| `[box]` | `color` | empty | `tan` gives the tiles a tan background. |
+| `[box]` | `padding` | empty | Any value other than an empty one or `0` removes the tiles' padding. |
+| `[box]` | `shadow` | empty | Any value other than an empty one or `0` removes the tiles' shadow. |
+| `[box]` | `custom` | empty | An extra CSS class for the box. |
+| `[tile]` | `empty` | `false` | Marks the tile as empty. |
 
-> Attributes:
+    [box alignment="centered"]
+      [tile] Text for tile one [/tile]
+      [tile] Text for tile two [/tile]
+    [/box]
 
-> *   **src** : The source URL of the embedded iframe (*Default: none*)
-> *   **height** : The width of the embedded iframe (*Default: WordPress's embed size width setting*)
-> *   **width** :  The height of the embedded iframe (*Default: WordPress's embed size height setting*)
+## Button
 
-> Example:
+A branded call-to-action button. The enclosed text is the button's label.
 
-        [iframe src="https://www.youtube.com/embed/Bmb270rrRqQ" height="500" width="700"]
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `url` | `#` | Where the button links to. |
+| `color` | none | `red`, `blue`, `green`, `yellow`, `gray` or `grey`. |
+| `type` | none | The icon: `plus`, `go`, `external` or `play`. Any other value is ignored. Without a type the button shows the default arrow; `go` has no style of its own, so it looks the same. |
+| `size` | none | `small` (or `sm`) or `large` (or `lg`). |
+| `small` | none | Any value makes the button small, the same as `size="small"`. |
+| `text` | empty | A label that replaces the enclosed text. |
 
-> Allowed domains:
+With no label at all the shortcode prints the text "No text in this button" in place of a button.
 
-        uams.edu,
-        uamshealth.com,
-        google.com,
-        youtube.com,
-        pgcalc.com,
-        docs.google.com,
-        vimeo.com,
-        facebook.com,
+    [button color="red" url="https://www.example.com/"]Button text[/button]
+    [button color="blue" type="plus" size="small" url="https://www.example.com/"]Button text[/button]
 
-### Intro
+## Cards
 
-> This shortcode creates an italicized block of introduction text for the content.
+A group of cards. `[cards]` wraps one `[card]` per card.
 
-> No attributes.
+| Shortcode | Attribute | Default | Effect |
+| --- | --- | --- | --- |
+| `[cards]` | `name` | empty | Heading shown above the cards. |
+| `[card]` | `title` | empty | The card title. |
+| `[card]` | `image`, `alt` | empty | An image URL and its alternative text. |
+| `[card]` | `link` | empty | Where the card links to. |
+| `[card]` | `size`, `color`, `type` | empty | Each becomes a CSS class on the card. |
+| `[card]` | `action`, `footer` | empty | Text for the card's action and footer areas; limited HTML is allowed. |
 
-> Example:
+    [cards name="Our services"]
+      [card title="First" link="https://www.example.com/"] Card text [/card]
+    [/cards]
 
-      [intro] A block on introductory text for the content. [/intro]
+## Custom menu
 
-### Map
+Shows a menu built under *Appearance*, *Menus*. It wraps `wp_nav_menu()`, and its attributes are that function's arguments.
 
-> This shortcode embeds a map into the body content.
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `menu` | empty | The menu's name. |
+| `container` | `div` | The element around the menu. |
+| `container_class` | `icon-menu` | The container's CSS class. |
+| `menu_class` | `menu` | The list's CSS class. |
+| `depth` | `0` | How many levels to show; `0` shows all. |
 
-> Attributes:
+`theme_location`, `container_id`, `menu_id`, `before`, `after`, `link_before`, `link_after`, `fallback_cb` (default `wp_page_menu`) and `walker` are also passed through.
 
-> *   **building** : The building [id\_number](https://maps.uams.edu/map-ids/) (*Default: None*)
-> *   **width** : The width of the embedded iframe (*Default: 100%*)
-> *   **height** :  The height of the embedded iframe (*Default: 480px*)
+    [custommenu menu="Menu name"]
 
-> Example:
+## Google Calendar (googleapps)
 
-      [map building='135' width='100%' height='480'][/map]
+Embeds a Google Calendar with the `[googleapps]` shortcode. **For a user who may not post unfiltered HTML, pasting the embed code Google Calendar gives into the editor converts it to this shortcode** when the post is saved, with the width capped at 630. The conversion runs only where WordPress filters the content (authors and contributors, and on a multisite network everyone but super admins); an administrator or editor on a single site keeps the pasted iframe.
 
-### RSS
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `dir` | empty | Must be `calendar/embed`, or nothing is shown. |
+| `query` | empty | The calendar's query string from the embed code. |
+| `domain` | `www` | Accepted but has no effect; the calendar is always loaded from `www.google.com`. |
+| `width` | `620` | Width in pixels. |
+| `height` | `500` | Height in pixels. |
+| `app` | `calendar` | Becomes the CSS class `googleapps-<app>` on the wrapper; the embed is always a calendar. |
 
-> This is a shortcode embeds an RSS blogroll into the body content. It behaves similarly to the UAMS RSS Widget.
+## iFrame
 
-> Attributes:
+Embeds an iframe without giving the editor permission to post raw HTML. The address is checked against a list of allowed domains kept in the theme ([`get_iframe_domains()` in `setup/class.uams-iframes.php`](https://github.com/UAMS-Web/uams-2016/blob/master/setup/class.uams-iframes.php)). **The host must match an entry exactly**, so a subdomain of an allowed domain is refused unless it is listed itself. An address that is refused, or is not `http` or `https`, shows nothing. An address with no host, such as a path on the same site, is not checked against the list.
 
-> *   **url** : The URL to parse for the RSS feed. (*Default: None*)
-> *   **number**:  The maximum number of results to return (*Default: 5*)
-> *   **title**:  The title for the RSS blogroll in the content (*Default: None*)
-> *   **heading**:  The html element for the post titles. (*Default: h3*)
-> *   **show\_image**:  Choose whether to show the RSS thumbnail. Options: **true**, **false**. (*Default: true*)
-> *   **show\_date**:  Choose whether to show the publish date. Options: **true**, **false**. (*Default: true*)
-> *   **show\_more**: Choose whether to show the author. Options: **true**, **false**. (*Default: true*)
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `src` | empty | The address to embed. |
+| `width` | the site's embed width | Width of the iframe. |
+| `height` | the site's embed height | Height of the iframe. |
 
-> Example:
+The page's own query string is added to the iframe's address.
 
-      [rss url="http://www.washington.edu/marketing/topic/wordpress/feed" number=3 title="Web Team Updates" heading="h2" show_image="false" show_date="false"]
+    [iframe src="https://www.example.com/embed/page" width="700" height="500"]
 
-### Tile box
+## Intro
 
-> Display branded tiles to structure content in elegantly. [See an example of tiles here](http://#/).\
-> Each tile is setup as a series of shortcodes wrapped in `[box]` shortcode.
+A block of introduction text in a larger type. HTML and shortcodes inside it are shown as text.
 
-> Attributes:
+    [intro] A block of introductory text for the content. [/intro]
 
-> *   **alignment** : How the text is aligned in each tile. Options: **centered** or **none** (*Default: none*)
-> *   **color** : Background color of the tiles. Options: **tan** (*Default: none*)
+## Map
 
-> Example:
+Embeds the campus map with one building marked, and a "View full map" link.
 
-    [box alignment=centered]
-        [tile] Text for tile one [/tile]
-        [tile] Text for tile two [/tile]
-        [tile] Text for tile three [/tile]
-        [tile] Text for tile four [/tile]
-      [/box]
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `building` | none | Required. A building code from the list in [`setup/class.maps-shortcode.php`](https://github.com/UAMS-Web/uams-2016/blob/master/setup/class.maps-shortcode.php). |
+| `width` | `100%` | Width of the map. |
+| `height` | `480px` | Height of the map. |
 
-### YouTube
+Without a building, or with a code that is not in the list, the shortcode shows an error instead of a map; see [Troubleshooting](https://github.com/UAMS-Web/uams-2016/wiki/Troubleshooting#the-map-shortcode-shows-an-error).
 
-> Embed a YouTube video or playlist into your post content.
+    [map building="135" width="100%" height="480"]
 
-> Attributes:
+## Media credit
 
-> *   **type** : Pick whether to display a single video or playlist. Options: **single**, **playlist**. (*Default: None*)
-> *   **id** : The youtube video or playlist id  (*Default: None*)
-> *   **max-results** (**OPTIONAL**):  The maximum number of results to return for a playlist (*Default: None*)
+Shows "Image by" and a credit under an image. The editor writes this shortcode itself when an image that has an **Image Credit** is inserted without a caption; see [Image credits](https://github.com/UAMS-Web/uams-2016/wiki/Features#image-credits).
 
-> Examples:
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `credit` | empty | The credit text. |
+| `id` | empty | Required: the image's attachment ID. Without it the shortcode prints nothing, the image included. |
+| `align` | empty | The image's alignment. |
+| `size` | `full` | The image size. |
 
-> **Single:**
+## Row and column
 
-      [youtube type='single' id='6sjcltWIlkQ']
+A grid. `[row]` wraps `[col]` shortcodes, and each `class` is a Bootstrap grid class.
 
-> **Playlist:**
+| Shortcode | Attribute | Default |
+| --- | --- | --- |
+| `[row]` | `class` | `row` |
+| `[col]` | `class` | `col-sm-1` |
 
-      [youtube type='playlist' id='PLgNkGpnjFWo9CN_HeVtujhMnUXK05iwgZ' max-results='10']
+    [row]
+      [col class="col-sm-6"] Left half [/col]
+      [col class="col-sm-6"] Right half [/col]
+    [/row]
 
-> **API key:** The shortcode's script asks the YouTube Data API for the video or playlist details, and the request needs an API key. The theme does not carry a key. Define it in the site's `wp-config.php`, above the line that says to stop editing:
+## RSS
 
-      define( 'UAMS_YOUTUBE_API_KEY', 'the-key-from-google-cloud' );
+Shows items from an RSS feed in the content, like the [UAMS RSS widget](https://github.com/UAMS-Web/uams-2016/wiki/Widgets#uams-rss).
 
-> The theme passes the value to the browser as `uams_youtube.apiKey`, so it is a **browser key** that every visitor can read, and it has to be restricted in Google Cloud:
->
-> *   **API restrictions:** allow only the YouTube Data API v3.
-> *   **Application restrictions:** HTTP referrers, listing the site's domains.
->
-> When the constant is not defined or is empty, the theme sends no request to YouTube and the shortcode's placeholder stays empty. To rotate the key, change the constant; no theme release is needed.
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `url` | none | Required. The feed to show; without it the shortcode shows nothing. |
+| `number` | `5` | The most items to show. |
+| `show_image` | `true` | `false` hides each item's image. |
+| `show_date` | `true` | `false` hides each item's date. |
+| `show_desc` | `false` | `true` shows each item's description. |
+| `show_more` | `true` | `false` hides the "More" link to the feed. |
+| `more` | the feed's own link | Where the "More" link goes. |
 
-### Subpage List
+`title`, `heading`, `span` and `has_blurb` are accepted but have no visible effect.
 
-> This shortcode lists out all the subpages relative to the current page.
-> There are two views this shortcode can render: list or grid.
-> The list view displays all the subpages as anchor tags in an HTML list element.
-> The grid view displays all the subpages as boxes, with their title, excerpt and author if available.
+    [rss url="https://www.example.com/feed/" number="3" show_image="false"]
 
-> Attributes:
+## Subpage list
 
-> *   **link** : The text in the anchor tag that will link to the subpage (*Default: Read more*)
-> *   **tilebox** : Enable the grid layout of the subpages ( *Default: false* )
+Lists the child pages of the current page.
 
-> Example:
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `link` | `Read more` | The text of the button that links to each child page. Empty leaves the button out. |
+| `tilebox` | `false` | `true` shows the child pages as two-column tiles with a thumbnail. |
 
-     [subpage-list link="More information here" tilebox=true ]
+The default view shows each child page's title as a heading, its excerpt and the button, and its author when the site shows bylines on posts.
 
-### Accordion
+    [subpage-list link="More information" tilebox="true"]
 
-> This is an accessible version of the accordion menu based off of Nicolas Hoffmann's [accessible jQuery accordion](http://a11y.nicolas-hoffmann.net/accordion/).
+## Tabs
 
-> Attributes:
+An accessible tab panel, based on Nicolas Hoffmann's accessible tab panel using ARIA. `[tabs]` wraps one `[tab]` per tab.
 
-> *   **active** : Open the accordion section by default (*Default: none*)
->
-> Example:
+| Shortcode | Attribute | Default | Effect |
+| --- | --- | --- | --- |
+| `[tabs]` | `name` | empty | Used as a CSS class, with spaces removed; it is not shown. |
+| `[tab]` | `title` | empty | The tab's label. |
+| `[tab]` | `link` | `tab-1`, `tab-2` and so on | The tab's anchor, for linking to it as `#link`. |
 
-      [accordion name='Accessible Accordion']
-        [section title='Example'] Section[/section]
-        [section title='Example' active='true'] Section[/section]
-        [section title='Example'] Section[/section]
-       [/accordion]
+    [tabs name="Accessible Tabs"]
+      [tab title="First" link="first"] Tab text [/tab]
+      [tab title="Second" link="second"] Tab text [/tab]
+    [/tabs]
 
-### Tabs
+## Twitter
 
-> This is an accessible version of the accordion menu based off of Nicolas Hoffmann's [Accessible tab panel using ARIA](https://van11y.net/accessible-tab-panel/)
-> The title is what appears in each tab across the top. The link is optional.  The link is the text that is used in the hashtag (Ex. #linkname1). The Tab Text is the content for each tab.
->
-> Example:
+Shows recent posts from a Twitter account, like the [UAMS Twitter Feed widget](https://github.com/UAMS-Web/uams-2016/wiki/Widgets#uams-twitter-feed), and exists only where that widget does.
 
-      [tabs name='Accessible Tabs']
-        [tab title='Example'] Tab Text [/tab]
-        [tab title='Example'] Tab Text [/tab]
-        [tab title='Example'] Tab Text [/tab]
-       [/tabs]
+| Attribute | Default |
+| --- | --- |
+| `title` | empty |
+| `name` | `twitter` |
+| `count` | `5` |
 
-> Example with custom link names:
+## YouTube
 
-      [tabs name='Accessible Tabs']
-        [tab title='Example' link='linkname1'] Tab Text [/tab]
-        [tab title='Example' link='linkname2'] Tab Text [/tab]
-        [tab title='Example' link='linkname3'] Tab Text [/tab]
-       [/tabs]
+Embeds a YouTube video or playlist. **It needs a YouTube API key**; see **The API key** below.
 
-<!-- ### Custom Menu ###
-> This shortcode pulls in a custom menu that can be created under _Dashboard > Appearance > Menus_. Icons can be added in the class field in the menu builder. View the [full set of icons](http://www.#.edu/brand/web-2/html-web-components/web-icons/) for more information.
-> 
-> Example:   
-```
-  [custommenu menu=Menu-name-here]
-```
-> Attributes:  
+| Attribute | Default | Effect |
+| --- | --- | --- |
+| `type` | none | Required: `single` or `playlist`. |
+| `id` | none | Required: the video or playlist ID. |
+| `max-results` (or `max_results`) | 20 for a playlist | The most playlist items to show. |
 
-> -  __menu__ : Enter the name of the menu found in _Dashboard > Appearance > Menus_. (_Default: Main menu_)   --> 
+    [youtube type="single" id="VIDEO_ID"]
+    [youtube type="playlist" id="PLAYLIST_ID" max-results="10"]
+
+### The API key
+
+The shortcode's script asks the YouTube Data API for the video or playlist details, and the request needs an API key. The theme does not carry a key. Define it in the site's `wp-config.php`, above the line that says to stop editing:
+
+    define( 'UAMS_YOUTUBE_API_KEY', 'the-key-from-google-cloud' );
+
+The theme passes the value to the browser as `uams_youtube.apiKey`, so it is a **browser key** that every visitor can read, and it has to be restricted in Google Cloud:
+
+*   **API restrictions:** allow only the YouTube Data API v3.
+*   **Application restrictions:** HTTP referrers, listing the site's domains.
+
+When the constant is not defined or is empty, the theme sends no request to YouTube and the shortcode's placeholder stays empty. To rotate the key, change the constant; no theme release is needed.
