@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore Jetpack's mediacredit transparentgray transparentwhite uams zindex -->
 
-Written against v1.3.0.8.
-
 Features the theme adds to the WordPress dashboard, and the CSS helper classes it provides for content.
 
 ## Widget visibility
@@ -24,7 +22,10 @@ Every widget form under *Appearance*, *Widgets* has a **Visibility** button. It 
 Images in the media library have an **Image Credit** field, next to the caption and the other attachment details. Fill it in with the photographer or source.
 
 *   **A captioned image** shows the credit after its caption. The credit is read from the image each time the page is shown, so editing the field updates every captioned use of the image.
+
 *   **An image inserted without a caption** shows "Image by" and the credit below it. The editor saves this as a [`[mediacredit]` shortcode](https://github.com/UAMS-Web/uams-2016/wiki/Shortcodes#media-credit) holding the credit as it was when the image was inserted, so a later edit to the field does not change it; edit the shortcode's `credit` attribute instead.
+
+*   **An image block with no caption** (the block editor) shows "Image by" and the credit in a caption under the image. Like a captioned image, the credit is read from the image each time the page is shown. A block image that has a caption of its own shows that caption only; add the credit to the caption by hand.
 
 The field is not offered for custom header images.
 

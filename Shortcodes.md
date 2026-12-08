@@ -2,8 +2,6 @@
 
 <!-- cspell:ignore Blogroll custommenu googleapps multisite Hoffmann's tilebox titletag uams -->
 
-Written against v1.3.0.8.
-
 The theme registers these shortcodes for post and page content. Attribute values that are not listed as options are free text. Every URL in the examples is a placeholder.
 
 The bundled Advanced Custom Fields Pro also registers `[acf]` when no ACF plugin is active; it is described in the ACF documentation, not here.
@@ -70,7 +68,7 @@ A branded call-to-action button. The enclosed text is the button's label.
 | --- | --- | --- |
 | `url` | `#` | Where the button links to. |
 | `color` | none | `red`, `blue`, `green`, `yellow`, `gray` or `grey`. |
-| `type` | none | The icon: `plus`, `go`, `external` or `play`. Any other value is ignored. Without a type the button shows the default arrow; `go` has no style of its own, so it looks the same. |
+| `type` | none | The icon: `plus`, `external` or `play`. Any other value, `go` included, is ignored. Without a type the button shows the default arrow. |
 | `size` | none | `small` (or `sm`) or `large` (or `lg`). |
 | `small` | none | Any value makes the button small, the same as `size="small"`. |
 | `text` | empty | A label that replaces the enclosed text. |
@@ -121,7 +119,6 @@ Embeds a Google Calendar with the `[googleapps]` shortcode. **For a user who may
 | --- | --- | --- |
 | `dir` | empty | Must be `calendar/embed`, or nothing is shown. |
 | `query` | empty | The calendar's query string from the embed code. |
-| `domain` | `www` | Accepted but has no effect; the calendar is always loaded from `www.google.com`. |
 | `width` | `620` | Width in pixels. |
 | `height` | `500` | Height in pixels. |
 | `app` | `calendar` | Becomes the CSS class `googleapps-<app>` on the wrapper; the embed is always a calendar. |
